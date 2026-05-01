@@ -45,10 +45,10 @@ class Frog:
             self.x = 0
         if self.x > GameConfig.SCREEN_WIDTH - GameConfig.FROG_SIZE:
             self.x = GameConfig.SCREEN_WIDTH - GameConfig.FROG_SIZE
-        if self.y < GameConfig.GRASS_ROW * GameConfig.LANE_HEIGHT:
-            self.y = GameConfig.GRASS_ROW * GameConfig.LANE_HEIGHT
-        if self.y > GameConfig.BOTTOM_GRASS_ROW * GameConfig.LANE_HEIGHT:
-            self.y = GameConfig.BOTTOM_GRASS_ROW * GameConfig.LANE_HEIGHT
+        if self.y < GameConfig.HOME_ROW * GameConfig.LANE_HEIGHT:
+            self.y = GameConfig.HOME_ROW * GameConfig.LANE_HEIGHT
+        if self.y > GameConfig.BOTTOM_GRASS_ROW_2 * GameConfig.LANE_HEIGHT:
+            self.y = GameConfig.BOTTOM_GRASS_ROW_2 * GameConfig.LANE_HEIGHT
         
         if old_y > self.y:
             self.score += 10
@@ -80,8 +80,8 @@ class Frog:
     
     def is_in_safe_zone(self):
         row = self.get_current_row()
-        safe_rows = [GameConfig.GRASS_ROW, GameConfig.MIDDLE_GRASS_ROW, 
-                     GameConfig.HOME_ROW, GameConfig.BOTTOM_GRASS_ROW]
+        safe_rows = [GameConfig.HOME_ROW, GameConfig.MIDDLE_GRASS_ROW, 
+                     GameConfig.BOTTOM_GRASS_ROW_1, GameConfig.BOTTOM_GRASS_ROW_2]
         return row in safe_rows
     
     def check_home_collision(self):

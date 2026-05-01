@@ -17,11 +17,23 @@ class Game:
         self.clock = pygame.time.Clock()
         self.running = True
         
-        try:
-            self.font_small = pygame.font.SysFont('arial', 20)
-            self.font_medium = pygame.font.SysFont('arial', 28)
-            self.font_large = pygame.font.SysFont('arial', 48)
-        except:
+        chinese_fonts = ['microsoftyahei', 'simhei', 'simsun', 'msyh', 'arial']
+        selected_font = None
+        
+        for font_name in chinese_fonts:
+            try:
+                test_font = pygame.font.SysFont(font_name, 20)
+                if test_font:
+                    selected_font = font_name
+                    break
+            except:
+                continue
+        
+        if selected_font:
+            self.font_small = pygame.font.SysFont(selected_font, 20)
+            self.font_medium = pygame.font.SysFont(selected_font, 28)
+            self.font_large = pygame.font.SysFont(selected_font, 48)
+        else:
             self.font_small = pygame.font.Font(None, 20)
             self.font_medium = pygame.font.Font(None, 28)
             self.font_large = pygame.font.Font(None, 48)
@@ -162,13 +174,16 @@ class Game:
                         self.level_transition_delay = 120
                     else:
                         self.frog.reset_position()
+                else:
+                    self.handle_frog_death()
+                    return
     
     def draw_background(self):
         for row in range(GameConfig.ROWS):
             y = row * GameConfig.LANE_HEIGHT
             
-            if row in [GameConfig.GRASS_ROW, GameConfig.MIDDLE_GRASS_ROW, 
-                      GameConfig.HOME_ROW, GameConfig.BOTTOM_GRASS_ROW]:
+            if row in [GameConfig.HOME_ROW, GameConfig.MIDDLE_GRASS_ROW, 
+                      GameConfig.BOTTOM_GRASS_ROW_1, GameConfig.BOTTOM_GRASS_ROW_2]:
                 color = GameConfig.COLORS['grass']
             elif GameConfig.ROAD_START_ROW <= row <= GameConfig.ROAD_END_ROW:
                 color = GameConfig.COLORS['road']

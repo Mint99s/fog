@@ -9,19 +9,19 @@ class GameConfig:
     
     LANE_HEIGHT = GRID_SIZE
     
-    GRASS_ROW = 0
-    ROAD_START_ROW = 1
-    ROAD_END_ROW = 5
-    MIDDLE_GRASS_ROW = 6
-    RIVER_START_ROW = 7
-    RIVER_END_ROW = 12
-    HOME_ROW = 13
-    BOTTOM_GRASS_ROW = 14
+    HOME_ROW = 0
+    RIVER_START_ROW = 1
+    RIVER_END_ROW = 6
+    MIDDLE_GRASS_ROW = 7
+    ROAD_START_ROW = 8
+    ROAD_END_ROW = 12
+    BOTTOM_GRASS_ROW_1 = 13
+    BOTTOM_GRASS_ROW_2 = 14
     
     FROG_SIZE = 36
     FROG_SPEED = GRID_SIZE
     FROG_START_X = SCREEN_WIDTH // 2 - FROG_SIZE // 2
-    FROG_START_Y = BOTTOM_GRASS_ROW * LANE_HEIGHT + 2
+    FROG_START_Y = BOTTOM_GRASS_ROW_2 * LANE_HEIGHT + 2
     
     VEHICLE_TYPES = [
         {'width': 80, 'color': (200, 50, 50), 'name': 'car'},
